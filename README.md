@@ -22,10 +22,9 @@ to send a test message; the listener logs `OrderListener received: …` on recei
 
 ## Listener styles
 
-Three ways to write a Java listener, all supported:
+Two ways to write a Java listener — pick one per `@Component` class (never both), like Spring:
 
-- **Reflective** — `OrderListener` (a `@Listener` class with `onMessage`/`onError` by name).
-- **Strong interface** — `ShipmentListener implements MessageHandler` (compile-checked).
-- **Method-level annotation** — `InvoiceListener`, a `@Component` bean with an `@Listener`-annotated method (Spring `@JmsListener` style), using a constructor-injected `Auditor` bean.
+- **Strong interface** — `OrderListener` is a `@Component` that implements `MessageHandler` and supplies its own `destination()` (like `jakarta.jms.MessageListener`); no `@Listener` annotation.
+- **Method-level annotation** — `InvoiceListener` is a `@Component` with an `@Listener`-annotated method (Spring `@JmsListener` style), using a constructor-injected `Auditor` bean.
 
 See the [Develop guide](https://www.dirigible.io/help/develop/message-listeners/) and the [Java SDK](https://www.dirigible.io/sdk/).
