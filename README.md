@@ -19,3 +19,13 @@ Drop this project into the Dirigible IDE (clone via the Git perspective and publ
 to `/registry/public/sample-java-listener-decorator/`). The synchronizer compiles `OrderListener.java`
 and registers the queue listener. Hit `/services/js/sample-java-listener-decorator/demo/listener/trigger.mjs`
 to send a test message; the listener logs `OrderListener received: …` on receipt.
+
+## Listener styles
+
+Three ways to write a Java listener, all supported:
+
+- **Reflective** — `OrderListener` (a `@Listener` class with `onMessage`/`onError` by name).
+- **Strong interface** — `ShipmentListener implements MessageHandler` (compile-checked).
+- **Method-level annotation** — `InvoiceListener`, a `@Component` bean with an `@Listener`-annotated method (Spring `@JmsListener` style), using a constructor-injected `Auditor` bean.
+
+See the [Develop guide](https://www.dirigible.io/help/develop/message-listeners/) and the [Java SDK](https://www.dirigible.io/sdk/).
